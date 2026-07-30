@@ -1,0 +1,81 @@
+// =============================================================================
+// POSE PAGE DETAILS
+// =============================================================================
+
+.pose-app {
+  // Cyan distinguishes whole-body capture from the green face-focused pages while retaining the
+  // shared motion-lab layout and accessible standard controls.
+  .facemesh-brand-mark {
+    background: #62d8ff;
+    box-shadow: 0 0 2rem rgb(98 216 255 / 16%);
+  }
+
+  .facemesh-stage {
+    background:
+      linear-gradient(rgb(98 216 255 / 3%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(98 216 255 / 3%) 1px, transparent 1px),
+      #071014;
+    background-size: 2rem 2rem;
+  }
+}
+
+.pose-landmark-legend {
+  ul {
+    display: grid;
+    gap: 0.46rem;
+    padding: 0;
+    margin: 0.65rem 0 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #aab7ae;
+    font-size: 0.67rem;
+
+    &::before {
+      flex: 0 0 auto;
+      width: 0.58rem;
+      height: 0.58rem;
+      border: 1px solid #07100b;
+      border-radius: 50%;
+      background: var(--pose-landmark-color);
+      content: "";
+    }
+  }
+
+  .is-left {
+    --pose-landmark-color: #69f68a;
+  }
+
+  .is-right {
+    --pose-landmark-color: #ff6b6b;
+  }
+
+  .is-center {
+    --pose-landmark-color: #ffc857;
+  }
+}
+
+.pose-head-panel {
+  button {
+    width: 100%;
+    margin-top: 0.72rem;
+  }
+
+  // The nested metric list already sits inside a padded diagnostics card.
+  .pose-head-readings {
+    padding: 0.5rem 0 0;
+
+    div {
+      padding: 0.5rem 0;
+    }
+
+    dd {
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}

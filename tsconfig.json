@@ -1,0 +1,66 @@
+{
+  "extends": ["astro/tsconfigs/strict"],
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "**/*.test.ts"],
+  "compilerOptions": {
+    "rootDir": "./src", //                      // Input folder where our source files are stored.
+    "outDir": "./dist", //                      // Output folder
+
+    // RUNTIME-SPECIFIC SETTINGS
+    "target": "ES2025", //                      // ES2025 (Node24+) | ES2024 (Node22+) | ES2022 (Node18+) | ESNext for latest features.
+    "lib": ["DOM", "DOM.Iterable", "ES2025"], //// Browser and modern JavaScript APIs available to the app.
+    "types": ["node", "astro/client"], //       // Node globals plus Astro/Vite client types.
+    // "types": ["node", "jest"],               // Global scope types to import automatically from node_modules/@types
+    // "module": "NodeNext",                    // "NodeNext" latest import/export syntax on server. "ESNext" for browser.
+    // "moduleResolution": "NodeNext",          // "NodeNext" for Latest import/export file search strategy.
+    //                                          // "bundler" if using a bundler like vite.
+
+    // INTEROP
+    "esModuleInterop": true, //                 // Allows importing CommonJS libraries as if they were ESM modules.
+    "allowJs": true, //                         // Allows importing JavaScript files.
+    //                                          // Use the `checkJS` option to get errors from these files.
+    "checkJs": true, //                         // Enable error reporting in type-checked JavaScript files.
+    "resolveJsonModule": true, //               // Enable JSON imports.
+    "verbatimModuleSyntax": true, //            // Forces you to be explicit about whether you are importing the actual
+    //                                          // object/function/class, or only its type.
+    "isolatedModules": true, //                 // Ensures TS code can be compiled by transpilers that only look at one
+    //                                          // file at a time (like Vite, tsx, ts-node, swc, esbuild, babel, etc.).
+    "moduleDetection": "force", //              // Treat all files as modules, irrespective of whether they have
+    //                                          // import/export statements. Prevents accidentally leaking variables into
+    //                                          // the global scope, and forces namespaces.
+
+    // JSX AND REACT
+    "jsx": "react-jsx", //                      // Modern React (17+). No need to import React in every file.
+    "jsxImportSource": "react", //              // Determines which library will convert JSX to standard JS.
+
+    // BUNDLER MODE
+    // And for projects that will not be compiled to Javascript.
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+
+    // BUILD
+    "removeComments": true, //                  // Cleaner output files
+    "skipLibCheck": true, //                    // Speeds up compilation by skipping d.ts checks (esp on node_modules dir)
+    "sourceMap": true, //                       // Allows easier error debugging, Errors map to the original TS lines.
+    //                                          // Set these to true for subprojects that you want to be used as packages
+    //                                          // that you import as a library (e.g. Distributed via NPM)
+    //                                          // "declaration": true,
+    //                                          // "declarationMap": true,
+
+    // STRICTNESS
+    "strict": true,
+    "forceConsistentCasingInFileNames": true, //// Prevents case-sensitivity bugs on Linux
+    "noUncheckedIndexedAccess": true, //        // Forces you to check if a value exists when indexing an array/dict.
+    //                                          // Prevents runtime errors if element doesn't exist.
+    "noImplicitOverride": true, //              // Forces you to use the `override` keyword when overriding sub-class
+    //                                          // methods. Prevents annoying, unexpected bugs when calling that method.
+    "noImplicitReturns": true, //               // Ensure all code paths in a function actually return a value.
+    //                                          // (for function with a return type).
+    "noUnusedLocals": true, //                  // Prevents unused local variables  (e.g. inside a func).
+    // "noUnusedParameters": true,              // Prevents unused function parameters.
+    "noFallthroughCasesInSwitch": true //       // Prevents unintentional "fall-through" in switch statements.
+    //                                          // Ensures `break` is used between each statement.
+  }
+}

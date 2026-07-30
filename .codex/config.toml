@@ -1,0 +1,21 @@
+# MODEL SETTINGS
+model = "gpt-5.6-sol"
+# model_reasoning_effort = "xhigh"         # minimal | low | medium | high | xhigh
+plan_mode_reasoning_effort = "xhigh"       # none | minimal | low | medium | high | xhigh
+
+# APPROVALS
+sandbox_mode = "workspace-write"
+
+approval_policy = { granular = {
+  sandbox_approval = true,
+  rules = true,
+  mcp_elicitations = true,
+  request_permissions = true,
+  skill_approval = true
+}}
+
+# approvals_reviewer = "user"         # "user" | "auto_review"
+
+# [windows]
+# sandbox = "elevated"
+# # agent_shell = "git-bash"  # Not a real setting yet, but maybe in future.

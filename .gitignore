@@ -1,0 +1,81 @@
+# ====================================
+# GITIGNORE FOR NODE JS PROJECT
+# ====================================
+# ENVIRONMENT VARIABLES
+.env
+*.env
+.env.*
+
+# SECRETS
+.secret
+.secret*
+.secret.env
+.secret.*
+secrets/
+.secrets/
+
+# CACHE FILES
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache
+.ipynb_checkpoints
+.npm/
+.eslintcache
+*.tsbuildinfo
+.astro/
+
+# DEPENDENCIES/LIBRAIES
+node_modules/
+.venv/
+
+# PACKAGE CACHES
+.pnpm-store/
+.pnpm-debug.log
+.bun-cache
+
+# BUILD
+dist/
+build/
+# bin/
+
+# MISC FILES AND DIRS
+# Ignore ALL files from .vscode, except for the extensions.json file.
+**/.vscode/*
+!**/.vscode/
+!**/.vscode/extensions.json
+!**/.vscode/launch.json
+.DS_Store
+
+# LOGS
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-debug.log
+
+# SCRAP FILES
+scrap.*
+scrap/*
+scrap/*/**
+scrap_*
+TEMP_*
+DELETE_*
+OLD_*
+
+# =======================
+# PROJECT SPECIFIC ITEMS
+# =======================
+# Playwright files
+# =======================
+.playwright-cli/
+.playwright/
+playwright-report/
+playwright-results/
+playwright-test-results/
+playwright-test-results/
+
+# IGNORE THINGS IN TODO DIR
+todos/
+todos/images/

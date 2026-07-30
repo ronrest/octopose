@@ -1,0 +1,9 @@
+policy:
+  allow_implicit_invocation: true
+
+# interface:
+#   display_name: "Playwright CLI"
+#   short_description: "$playwright-cli COMMAND [OPTIONS]"
+#   # default_prompt: "Optional surrounding prompt to use the skill with"
+
+# dependencies:

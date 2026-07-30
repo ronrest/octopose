@@ -1,0 +1,10 @@
+policy:
+  allow_implicit_invocation: true
+
+# interface:
+#   display_name: ""
+#   short_description: ""
+#   # default_prompt: "Optional surrounding prompt to use the skill with"
+
+
+# dependencies:

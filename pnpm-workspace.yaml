@@ -1,0 +1,21 @@
+# NOTE: release age in MINUTES. ()
+#       1440 = 1 day
+#       2880 = 2 days
+#       4320 = 3 days
+#       5760 = 4 days
+#       10080 = 7days
+#       20160 = 14days
+minimumReleaseAge: 10080
+minimumReleaseAgeStrict: true
+minimumReleaseAgeExclude: []
+
+ignoreScripts: true
+blockExoticSubdeps: true
+trustPolicy: no-downgrade
+
+# NOTE: Some packages rely on semver@6.3.1
+#       But it complains about a trust policy downgrade.
+#       That is a false alarm, and it is due to npm comparing previous 
+#       chrononogical releases rather than previous semver version releases.
+trustPolicyExclude:
+  - "semver@6.3.1"

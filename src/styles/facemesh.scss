@@ -1,0 +1,558 @@
+// =============================================================================
+// FACE MESH PAGE FOUNDATION
+// =============================================================================
+
+:root {
+  color-scheme: dark;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #eef4ef;
+  background: #0a0f0d;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 50% -20%, rgb(105 246 138 / 8%), transparent 36rem),
+    #0a0f0d;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+select {
+  border: 1px solid #354139;
+  border-radius: 0.55rem;
+  color: #edf4ef;
+  background: #1b241f;
+}
+
+button {
+  min-height: 2.4rem;
+  padding: 0.56rem 0.86rem;
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease,
+    transform 140ms ease;
+
+  &:hover:not(:disabled) {
+    border-color: #69f68a;
+    background: #253229;
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  &.is-active {
+    border-color: #93ad43;
+    color: #121a0d;
+    background: #b5d457;
+  }
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgb(105 246 138 / 25%);
+  outline-offset: 2px;
+}
+
+select {
+  width: 100%;
+  min-height: 2.35rem;
+  padding: 0.48rem 0.65rem;
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+// =============================================================================
+// PAGE CHROME
+// =============================================================================
+
+.facemesh-app {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  min-height: 100vh;
+}
+
+.facemesh-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.8rem;
+  padding: 0.8rem 1.1rem;
+  border-bottom: 1px solid #27312b;
+  background: rgb(13 19 16 / 94%);
+  backdrop-filter: blur(16px);
+
+  > p {
+    max-width: 38rem;
+    margin: 0;
+    color: #96a49b;
+    font-size: 0.82rem;
+    text-align: right;
+  }
+}
+
+.facemesh-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  color: inherit;
+  text-decoration: none;
+
+  > span:last-child {
+    display: grid;
+    gap: 0.08rem;
+  }
+
+  small {
+    color: #8e9c93;
+    font-size: 0.62rem;
+    font-weight: 750;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  strong {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.42rem;
+    font-weight: 500;
+  }
+}
+
+.facemesh-brand-mark {
+  display: grid;
+  width: 2.55rem;
+  height: 2.55rem;
+  place-items: center;
+  border-radius: 0.78rem 0.78rem 0.78rem 0.2rem;
+  color: #0b120f;
+  background: #69f68a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  box-shadow: 0 0 2rem rgb(105 246 138 / 14%);
+}
+
+.facemesh-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.55rem;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid #263029;
+  background: #101713;
+}
+
+.facemesh-toolbar-actions,
+.facemesh-status-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.facemesh-status-badges {
+  padding: 0;
+  margin: 0;
+  border: 0;
+
+  legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  span,
+  output {
+    min-width: 4.4rem;
+    padding: 0.33rem 0.55rem;
+    border: 1px solid #303b34;
+    border-radius: 999px;
+    color: #849188;
+    background: #0c120f;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  span.is-active {
+    border-color: rgb(105 246 138 / 65%);
+    color: #88f5a1;
+    background: rgb(105 246 138 / 8%);
+    box-shadow: 0 0 1rem rgb(105 246 138 / 8%);
+  }
+}
+
+// =============================================================================
+// WORKSPACE PANELS
+// =============================================================================
+
+.facemesh-workspace {
+  display: grid;
+  grid-template-columns: minmax(14rem, 17rem) minmax(22rem, 1fr) minmax(13rem, 16rem);
+  gap: 0.65rem;
+  min-height: 0;
+  padding: 0.65rem;
+}
+
+.facemesh-panel {
+  min-width: 0;
+  border: 1px solid #28332c;
+  border-radius: 0.72rem;
+  background: rgb(16 23 19 / 92%);
+  box-shadow: 0 0.7rem 2rem rgb(0 0 0 / 15%);
+}
+
+.facemesh-panel-heading {
+  padding: 0.82rem 0.85rem 0.68rem;
+
+  h2 {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+}
+
+.facemesh-eyebrow {
+  margin: 0 0 0.2rem;
+  color: #829087;
+  font-size: 0.61rem;
+  font-weight: 760;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+// Settings
+
+.facemesh-settings {
+  overflow: auto;
+  padding-bottom: 0.8rem;
+
+  fieldset {
+    display: grid;
+    gap: 0.7rem;
+    padding: 0.8rem;
+    margin: 0 0.72rem 0.72rem;
+    border: 1px solid #29342d;
+    border-radius: 0.62rem;
+    background: rgb(8 14 11 / 42%);
+  }
+
+  legend {
+    padding: 0 0.35rem;
+    color: #9aa79e;
+    font-size: 0.67rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  label {
+    display: grid;
+    gap: 0.34rem;
+    color: #aeb9b1;
+    font-size: 0.72rem;
+    font-weight: 650;
+  }
+
+  details {
+    padding: 0.72rem;
+    margin: 0 0.72rem;
+    border: 1px solid #29342d;
+    border-radius: 0.62rem;
+  }
+
+  summary {
+    color: #c9d2cc;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+}
+
+.facemesh-setting-note {
+  margin: 0;
+  color: #7f8d84;
+  font-size: 0.66rem;
+
+  strong {
+    color: #b7c2ba;
+  }
+}
+
+.facemesh-range-control {
+  margin-top: 0.75rem;
+
+  span {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  output {
+    color: #84eda0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  input {
+    width: 100%;
+    accent-color: #69f68a;
+  }
+}
+
+// Preview
+
+.facemesh-preview-panel {
+  display: grid;
+  grid-template-rows: auto minmax(20rem, 1fr);
+  overflow: hidden;
+}
+
+.facemesh-preview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.facemesh-mirror-control {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.28rem 0.52rem;
+  border: 1px solid #334038;
+  border-radius: 999px;
+  color: #aab7ae;
+  font-size: 0.68rem;
+  cursor: pointer;
+
+  input {
+    margin: 0;
+    accent-color: #69f68a;
+  }
+}
+
+.facemesh-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  margin: 0 0.72rem 0.72rem;
+  overflow: hidden;
+  border: 1px solid #2d3b32;
+  border-radius: 0.58rem;
+  background:
+    linear-gradient(rgb(105 246 138 / 3%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(105 246 138 / 3%) 1px, transparent 1px),
+    #08100b;
+  background-size: 2rem 2rem;
+
+  video,
+  .facemesh-render-host {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  video {
+    object-fit: contain;
+    background: #050806;
+
+    &.is-mirrored {
+      transform: scaleX(-1);
+    }
+  }
+}
+
+.facemesh-render-host {
+  pointer-events: none;
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.facemesh-preview-message {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  gap: 0.32rem;
+  width: min(22rem, calc(100% - 2rem));
+  padding: 0.8rem 1rem;
+  border: 1px solid rgb(105 246 138 / 10%);
+  border-radius: 0.65rem;
+  background: rgb(6 12 8 / 78%);
+  text-align: center;
+  transform: translate(-50%, -50%);
+  backdrop-filter: blur(8px);
+
+  strong {
+    font-size: 0.85rem;
+  }
+
+  span {
+    color: #7f8d84;
+    font-size: 0.7rem;
+  }
+}
+
+// Diagnostics
+
+.facemesh-diagnostics {
+  overflow: auto;
+
+  dl {
+    display: grid;
+    gap: 0;
+    padding: 0 0.82rem;
+    margin: 0;
+  }
+
+  dl div {
+    display: grid;
+    gap: 0.18rem;
+    padding: 0.68rem 0;
+    border-bottom: 1px solid #27312b;
+  }
+
+  dt {
+    color: #7e8c83;
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 0;
+    color: #d5ded8;
+    font-size: 0.77rem;
+  }
+}
+
+.facemesh-diagnostic-note {
+  padding: 0.78rem;
+  margin: 0.82rem;
+  border: 1px solid #29342d;
+  border-radius: 0.62rem;
+  background: #0d1510;
+
+  h3 {
+    margin: 0 0 0.35rem;
+    color: #a9f0b9;
+    font-size: 0.75rem;
+  }
+
+  p {
+    margin: 0;
+    color: #849188;
+    font-size: 0.69rem;
+    line-height: 1.5;
+  }
+}
+
+// =============================================================================
+// FOOTER AND RESPONSIVE LAYOUT
+// =============================================================================
+
+.facemesh-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.4rem;
+  padding: 0.45rem 0.8rem;
+  border-top: 1px solid #253029;
+  background: #0d1410;
+
+  p {
+    margin: 0;
+    color: #89968e;
+    font-size: 0.7rem;
+  }
+
+  [role="alert"] {
+    color: #ff9188;
+    text-align: right;
+  }
+}
+
+@media (max-width: 980px) {
+  .facemesh-app {
+    display: block;
+  }
+
+  .facemesh-workspace {
+    grid-template-columns: minmax(13rem, 16rem) minmax(20rem, 1fr);
+  }
+
+  .facemesh-diagnostics {
+    grid-column: 1 / -1;
+
+    dl {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}
+
+@media (max-width: 720px) {
+  .facemesh-header,
+  .facemesh-toolbar,
+  .facemesh-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .facemesh-header > p {
+    text-align: left;
+  }
+
+  .facemesh-workspace {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .facemesh-settings {
+    overflow: visible;
+  }
+
+  .facemesh-preview-panel {
+    min-height: 28rem;
+  }
+
+  .facemesh-status-badges {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .facemesh-diagnostics dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

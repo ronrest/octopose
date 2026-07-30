@@ -1,0 +1,79 @@
+---
+import "../styles/index.scss";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta
+      name="description"
+      content="Explore independent browser motion-capture demonstrations powered by a webcam."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%2369f68a%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2714%27 fill=%27none%27 stroke=%27%230b120f%27 stroke-width=%277%27/%3E%3C/svg%3E"
+    />
+    <title>Octopose</title>
+  </head>
+  <body>
+    <main class="demo-index">
+      <header class="demo-index-header">
+        <span class="demo-index-mark" aria-hidden="true">O</span>
+        <div>
+          <p class="demo-index-eyebrow">Octopose</p>
+          <h1>Octopose</h1>
+          <p>
+            Independent real-time motion-capture demonstrations that process webcam frames in your
+            browser.
+          </p>
+        </div>
+      </header>
+
+      <section class="demo-index-directory" aria-labelledby="demo-directory-heading">
+        <div class="demo-index-section-heading">
+          <p class="demo-index-eyebrow">Choose a demo</p>
+          <h2 id="demo-directory-heading">Motion capture demos</h2>
+        </div>
+
+        <div class="demo-index-table-frame">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Page</th>
+                <th scope="col">What it demonstrates</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="/blendshapes">Blendshapes</a></th>
+                <td>Displays 52 MediaPipe facial-expression coefficients from one detected face.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="/facemesh">Face Mesh</a></th>
+                <td>Visualizes dense MediaPipe facial landmarks as a live PixiJS mesh.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="/facemeshCalc">Face Mesh Calc</a></th>
+                <td>Derives calibrated eye, brow, gaze, mouth, and smile values from face landmarks.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="/pose">Pose</a></th>
+                <td>Visualizes full-body landmarks and estimates relative head position and rotation.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="/simpleface">Simple Face</a></th>
+                <td>Detects face boxes and estimates rough head motion from six facial keypoints.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer>
+        <p>Webcam processing stays on your device. Each demo starts its camera only when requested.</p>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,281 @@
+// =============================================================================
+// CALCULATED FACE PAGE THEME AND CAPTURE AREA
+// =============================================================================
+
+.facemesh-calc-app {
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+
+  // Violet distinguishes explainable derived controls from raw green landmarks and amber model
+  // blendshapes while retaining the established motion-lab control language.
+  .facemesh-brand-mark {
+    background: #bb8cff;
+    box-shadow: 0 0 2rem rgb(187 140 255 / 16%);
+  }
+
+  .facemesh-stage {
+    background:
+      linear-gradient(rgb(187 140 255 / 3%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(187 140 255 / 3%) 1px, transparent 1px),
+      #0f0914;
+    background-size: 2rem 2rem;
+  }
+
+  input {
+    accent-color: #bb8cff;
+  }
+}
+
+.facemesh-calc-capture-workspace {
+  .facemesh-settings,
+  .facemesh-diagnostics {
+    max-height: 33rem;
+  }
+
+  .facemesh-preview-panel {
+    grid-template-rows: auto minmax(22rem, 29rem);
+  }
+}
+
+// =============================================================================
+// CALCULATED VALUE DASHBOARD
+// =============================================================================
+
+.facemesh-calc-dashboard {
+  min-width: 0;
+  padding: 0.2rem 0.65rem 0.8rem;
+}
+
+.facemesh-calc-dashboard-header {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #362b42;
+  border-radius: 0.72rem;
+  background: #130e18;
+  box-shadow: 0 0.7rem 2rem rgb(0 0 0 / 18%);
+
+  h2 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  > div:first-child > output {
+    display: block;
+    margin-top: 0.2rem;
+    color: #b3a4bf;
+    font-size: 0.68rem;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.facemesh-cycle-timing {
+  margin: 0.82rem;
+  border: 1px solid #352b3d;
+  border-radius: 0.62rem;
+  background: #100c14;
+
+  > header {
+    padding: 0.72rem 0.78rem 0.55rem;
+    border-bottom: 1px solid #302637;
+
+    h3 {
+      margin: 0;
+      color: #d2baf0;
+      font-size: 0.75rem;
+    }
+
+    p {
+      margin: 0.22rem 0 0;
+      color: #897c91;
+      font-size: 0.64rem;
+      line-height: 1.4;
+    }
+  }
+
+  &.facemesh-cycle-timing dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0 0.78rem;
+  }
+
+  dd {
+    min-width: 0;
+  }
+
+  output {
+    color: #e1d4ec;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+.facemesh-calc-calibration {
+  display: grid;
+  grid-template-columns: minmax(12rem, 24rem) auto;
+  align-items: center;
+  gap: 0.8rem;
+
+  p {
+    margin: 0;
+    color: #9e91a8;
+    font-size: 0.68rem;
+    line-height: 1.45;
+    text-align: right;
+  }
+
+  button {
+    white-space: nowrap;
+  }
+}
+
+.facemesh-calc-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.65rem;
+  margin-top: 0.65rem;
+}
+
+.facemesh-calc-group {
+  min-width: 0;
+  padding: 0.78rem;
+  border: 1px solid #312a37;
+  border-radius: 0.72rem;
+  background:
+    linear-gradient(135deg, rgb(187 140 255 / 4%), transparent 48%),
+    rgb(16 20 17 / 94%);
+  box-shadow: 0 0.7rem 2rem rgb(0 0 0 / 13%);
+
+  > header {
+    min-height: 3.25rem;
+    padding: 0 0.1rem 0.68rem;
+    border-bottom: 1px solid #332c38;
+  }
+
+  h3 {
+    margin: 0;
+    color: #f0e7f8;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  p {
+    margin: 0.18rem 0 0;
+    color: #93899b;
+    font-size: 0.64rem;
+    line-height: 1.4;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.42rem;
+    padding: 0;
+    margin: 0.62rem 0 0;
+    list-style: none;
+  }
+}
+
+.facemesh-calc-reading {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(4rem, 0.75fr) 3.4rem;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.15rem;
+  padding: 0.36rem 0.5rem;
+  border: 1px solid #2e2d31;
+  border-radius: 0.45rem;
+  color: #c0b9c5;
+  background: rgb(8 8 10 / 48%);
+
+  > span {
+    overflow: hidden;
+    font-size: 0.68rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  meter {
+    width: 100%;
+    height: 0.48rem;
+    border: 0;
+    border-radius: 999px;
+    background: #29262c;
+  }
+
+  meter::-webkit-meter-bar {
+    border: 0;
+    border-radius: 999px;
+    background: #29262c;
+  }
+
+  meter::-webkit-meter-optimum-value {
+    border-radius: 999px;
+    background: #a47bdc;
+  }
+
+  meter::-moz-meter-bar {
+    border-radius: 999px;
+    background: #a47bdc;
+  }
+
+  output {
+    color: #d2baf0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.68rem;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+}
+
+// =============================================================================
+// RESPONSIVE LAYOUT
+// =============================================================================
+
+@media (max-width: 980px) {
+  .facemesh-calc-app {
+    display: block;
+  }
+
+  .facemesh-calc-capture-workspace {
+    .facemesh-settings,
+    .facemesh-diagnostics {
+      max-height: none;
+    }
+  }
+
+  .facemesh-calc-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .facemesh-calc-dashboard-header {
+    position: static;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .facemesh-calc-calibration {
+    grid-template-columns: 1fr;
+
+    p {
+      text-align: left;
+    }
+  }
+
+  .facemesh-calc-groups {
+    grid-template-columns: 1fr;
+  }
+
+  .facemesh-calc-reading {
+    grid-template-columns: minmax(7.6rem, 1fr) minmax(3.4rem, 0.65fr) 3.2rem;
+    gap: 0.42rem;
+  }
+}

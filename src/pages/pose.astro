@@ -1,0 +1,25 @@
+---
+import PoseApp from "../components/pose/PoseApp";
+import "../styles/facemesh.scss";
+import "../styles/pose.scss";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta
+      name="description"
+      content="Preview private, on-device MediaPipe body pose landmarks in a responsive PixiJS overlay."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%2362d8ff%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2714%27 fill=%27none%27 stroke=%27%230b120f%27 stroke-width=%277%27/%3E%3C/svg%3E"
+    />
+    <title>Pose · Octopose</title>
+  </head>
+  <body>
+    <PoseApp client:load />
+  </body>
+</html>

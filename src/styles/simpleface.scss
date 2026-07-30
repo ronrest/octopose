@@ -1,0 +1,78 @@
+// =============================================================================
+// SIMPLE FACE DETECTION DETAILS
+// =============================================================================
+
+.simpleface-pose-panel {
+  button {
+    width: 100%;
+    margin-top: 0.72rem;
+  }
+
+  // The shared diagnostics list adds side padding for a panel-level list. This nested list already
+  // sits inside a padded card, so resetting it prevents the values from becoming unnecessarily narrow.
+  .simpleface-pose-readings {
+    padding: 0.5rem 0 0;
+
+    div {
+      padding: 0.5rem 0;
+    }
+
+    dd {
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}
+
+.simpleface-keypoint-legend {
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem 0.7rem;
+    padding: 0;
+    margin: 0.65rem 0 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #aab7ae;
+    font-size: 0.67rem;
+
+    &::before {
+      flex: 0 0 auto;
+      width: 0.55rem;
+      height: 0.55rem;
+      border: 1px solid #142019;
+      border-radius: 50%;
+      background: var(--keypoint-color);
+      content: "";
+    }
+  }
+
+  .is-left-eye {
+    --keypoint-color: #69f68a;
+  }
+
+  .is-right-eye {
+    --keypoint-color: #ff6b6b;
+  }
+
+  .is-nose-tip {
+    --keypoint-color: #62d8ff;
+  }
+
+  .is-mouth {
+    --keypoint-color: #ffc857;
+  }
+
+  .is-left-tragion {
+    --keypoint-color: #b5d457;
+  }
+
+  .is-right-tragion {
+    --keypoint-color: #ea78ff;
+  }
+}
